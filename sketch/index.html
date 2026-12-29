@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Listen before fixing · Scroll Learn</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fafafa;color:#151c18;font:16px system-ui}main{max-width:510px;margin:auto;background:white;min-height:100svh;padding:16px 20px 30px;text-align:center}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header,footer{font-size:13px;color:#41634e}a{color:inherit;text-underline-offset:4px;padding-block:12px}h1{font:italic bold clamp(32px,5vh,46px) Georgia;letter-spacing:-1.6px;margin:12px 0 0;text-decoration:underline #598361 3px;text-underline-offset:9px}canvas{width:min(100%,45svh);display:block;margin:10px auto 0;cursor:pointer}p{font-size:clamp(18px,2.7vh,24px);font-weight:620;letter-spacing:-.55px;min-height:3.85em;line-height:1.28;margin:0 auto 10px;text-wrap:balance}button{background:#edf2ed;color:#264e3d;font:600 15px system-ui;border:none;border-radius:12px;min-height:48px;flex:1;padding:10px;cursor:pointer}button:first-child{background:#315c48;color:white}button:disabled{opacity:.55}progress{width:100%;height:7px;accent-color:#315c48;margin-bottom:12px}#options{display:grid;gap:8px;margin-bottom:12px}#options button{font-size:17px}small{display:block;color:#546459;margin:16px 0 4px} [hidden]{display:none!important}
+</style><main><header><strong>scrolllearn</strong><span>Active listening</span></header>
+<h1 id="title">Listen before fixing</h1><canvas width="1000" height="1000" aria-label="Black marker drawings of Maya and Leo talking"></canvas>
+<p id="caption">What do you say when someone’s had a terrible day?</p>
+<div id="options" hidden><button id="fix">“You should talk to your boss.”</button><button id="ask">“That sounds exhausting. What happened?”</button></div>
+<progress max="37.5" value="0" aria-label="Story progress"></progress>
+<div class="row"><button id="play" disabled>Play story</button><button id="again">Restart</button><button id="mute">Mute</button></div>
+<small>AI narration · Captions included</small>
+<footer><a href="../">All lessons</a><a href="https://ggia.berkeley.edu/practice/Active_listening">Source · UC Berkeley ↗</a></footer>
+<audio preload="auto" src="story.mp3"></audio></main>
+<script src="paths.js"></script><script src="draw.js"></script><script>
+const el=s=>document.querySelector(s),a=el('audio'),btn=el('#play'),opts=el('#options'),cap=el('#caption'),art=el('canvas'),img=new Image(),motion=matchMedia('(prefers-reduced-motion: reduce)');
+let draw,answer='',raf,ready=false;
+img.onload=()=>{draw=illustrator(art,()=>document.createElement('canvas'),img);draw(22,true);btn.disabled=false;ready=true};img.src='ink.webp';
+function frame(){
+ const t=a.currentTime;
+ if(!answer&&t>=13.42){a.pause();opts.hidden=false;btn.disabled=true;btn.textContent='Choose ↑';cap.textContent='You’re Leo. What do you say?';el('#fix').focus({preventScroll:true});return}
+ const [title,line]=draw(t,motion.matches);el('#title').textContent=title;cap.textContent=line;el('progress').value=t;
+ if(!a.paused)raf=requestAnimationFrame(frame)
+}
+async function start(){if(!ready||!opts.hidden)return;try{await a.play();btn.textContent='Pause';cancelAnimationFrame(raf);frame()}catch{btn.textContent='Retry';cap.textContent='Audio could not start. Tap Retry.'}}
+function reset(){a.pause();answer='';opts.hidden=true;btn.disabled=false;a.currentTime=0;start()}
+a.onpause=()=>{cancelAnimationFrame(raf);if(opts.hidden)btn.textContent='Resume'};
+a.onended=()=>{btn.textContent='Replay';cap.textContent='Try it today. “Want ideas, or do you just want me to listen?”'};
+btn.onclick=()=>a.ended?reset():a.paused?start():a.pause();art.onclick=()=>btn.click();el('#again').onclick=reset;
+el('#mute').onclick=()=>{a.muted=!a.muted;el('#mute').textContent=a.muted?'Unmute':'Mute'};
+function choose(v){answer=v;opts.hidden=true;btn.disabled=false;a.currentTime=v==='fix'?13.68:21.55;btn.focus({preventScroll:true});start()}
+el('#fix').onclick=()=>choose('fix');el('#ask').onclick=()=>choose('ask');
+document.addEventListener('visibilitychange',()=>{if(document.hidden)a.pause()});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></html>
