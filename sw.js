@@ -1,4 +1,4 @@
-const CACHE='scroll-learn-whiteboard-5';
+const CACHE='scroll-learn-whiteboard-6';
 const shell=['./','index.html','app.js','board.js','timeline.js','style.css','lessons.js','manifest.json','icon.png','icon-512.png','sketch/draw.js','sketch/paths.js','sketch/ink.webp'];
 const media=Array.from({length:60},(_,i)=>'board/'+i+'.mp3');
 for(let i=0;i<6;i++)for(let key of ['a','b'])media.push('board/'+key+i+'.json','board/'+key+i+'.webp');

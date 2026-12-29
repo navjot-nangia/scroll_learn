@@ -2,7 +2,7 @@ const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict'),{cr
 const ctx={window:{},document:{addEventListener(){}},matchMedia:()=>({matches:false})};
 vm.createContext(ctx);
 for(const f of ['lessons','sketch/paths','sketch/draw','timeline','board'])vm.runInContext(fs.readFileSync(f+'.js','utf8'),ctx);
-const api=vm.runInContext('({illustrator,storyboard,scenes,breakfast,timings,decisions,panels})',ctx);
+const api=vm.runInContext('({illustrator,storyboard,scenes,breakfast,timings,panels})',ctx);
 (async()=>{
 let make=()=>createCanvas(512,512);
 for(const [g,cat] of ['social','communication','emotion','relationships','bias','habits'].entries()){
@@ -10,12 +10,12 @@ for(const [g,cat] of ['social','communication','emotion','relationships','bias',
  for(let a of ['a','b'])assets[a]={img:await loadImage('board/'+a+g+'.webp'),paths:require('./board/'+a+g+'.json').map(r=>r.map(n=>[n%512,n>>9]))};
  for(let k=0;k<10;k++){
   const i=10*g+k,l=ctx.window.LESSONS.find(l=>l.id===cat+'-'+String(k+1).padStart(2,'0'));
-  assert.ok(l);assert.equal(api.decisions[i].length,3);
+  assert.ok(l);
   if(i===10){const draw=api.illustrator(make(),make,await loadImage('sketch/ink.webp'),...api.breakfast());for(let t of [0,13,13.68,21.55,32,40,50,60,68])assert.ok(draw(t)[1]);continue}
   const [gate,tip,end]=api.timings[i];assert.ok(gate>1&&tip>gate+2&&end>tip);
   assert.ok(fs.statSync('board/'+i+'.mp3').size>100000);
-  for(const ans of [true,false]){
-   const [seq,lines]=api.storyboard(l,i,ans),draw=api.illustrator(make(),make,null,seq,lines,assets);
+  {
+   const [seq,lines]=api.storyboard(l,i),draw=api.illustrator(make(),make,null,seq,lines,assets);
    assert.equal(lines.map(a=>a[1]).join(' '),[l.scene,api.scenes[i],l.body,l.takeaway].join(' '));
    for(const [t] of seq)assert.ok(draw(t+.5)[1]);draw(end,true)
   }

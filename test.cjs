@@ -5,7 +5,7 @@ await story.scrollIntoViewIfNeeded();
 assert.equal(await story.getByText('Read lesson').count(),0);
 assert.equal(await story.locator('.citation').getAttribute('target'),'_blank');
 await story.getByRole('button',{name:'Play story'}).click();
-await story.getByRole('button',{name:'Check the departures board'}).click();
+await page.waitForFunction(()=>document.querySelector('#social-03 progress').value>9);assert.equal(await story.locator('.responses').count(),0);
 await story.getByRole('button',{name:'Pause'}).click();
 await story.getByRole('button',{name:'Resume'}).click();
 await page.evaluate(()=>{let s=JSON.parse(localStorage.getItem('scroll-learn-v1'));s.learned['social-01'].due=Date.now()-1;localStorage.setItem('scroll-learn-v1',JSON.stringify(s))});await page.reload();await page.locator('nav [data-mode=review]').click();await page.locator('.list-row').first().click();await page.getByRole('button',{name:'Reveal answer'}).click();await page.getByRole('button',{name:'Remembered'}).click();assert.match(await page.locator('#collection').innerText(),/Nothing due yet/);await page.evaluate(()=>navigator.serviceWorker.ready);await context.setOffline(true);await page.reload();assert.equal(await page.locator('#feed').isVisible(),true);assert.equal(await page.locator('#social-01').getByRole('button',{name:'Saved'}).count(),1);assert.deepEqual(errors,[]);await browser.close();console.log('PASS: onboarding, scrolling, save, reload, quiz, reveal, due review, scheduling, offline reload, no JS errors')})().catch(e=>{console.error(e);process.exit(1)});
