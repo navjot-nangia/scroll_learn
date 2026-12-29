@@ -26,7 +26,7 @@ function storyboard(l,i,good){
  for(const [text,start,end] of [[l.scene,0,pause],[l.body,pause,tryAt],[l.takeaway,tryAt,dur]]){
   const words=text.split(/\s+/);let from=0;
   while(from<words.length){
-   let to=Math.min(words.length,from+10);
+   let to=Math.min(words.length,from+6);
    for(let j=from+3;j<=to;j++)if(/[.?!,]$/.test(words[j-1])&&words.length-j>2){to=j;break}
    if(words.length-to<=2)to=words.length;
    lines.push([start+(end-start)*from/words.length,words.slice(from,to).join(' ')]);from=to
@@ -54,7 +54,7 @@ function tool(b,label,name){
 }
 function player(l){
  const i=storyNumber(l),pilot=i===10,group=Math.floor(i/10),gate=pilot?13.42:timings[i][0];
- const paper=h('div','paper'),canvas=h('canvas'),cap=h('div','caption',l.scene),bar=h('progress'),controls=h('div','controls'),opts=h('div','responses'),stage=h('div','stage');
+ const paper=h('div','paper'),canvas=h('canvas'),cap=h('div','caption',''),bar=h('progress'),controls=h('div','controls'),opts=h('div','responses'),stage=h('div','stage');
  canvas.width=canvas.height=1;canvas.setAttribute('aria-hidden','true');
  let clipURL,audio,draw,raf,loading,version=0,answer=null,assets;
  const [prompt,yes,no]=decisions[i];
@@ -79,7 +79,7 @@ function player(l){
   const t=audio.currentTime;
   bar.value=t;
   if(answer===null&&t>=gate){
-   audio.pause();opts.hidden=false;play.disabled=true;cap.textContent=pilot?'You’re Leo. What do you say?':l.scene;
+   audio.pause();opts.hidden=false;play.disabled=true;cap.textContent='';
    picks[0].focus({preventScroll:true});return
   }
   const line=draw(t,still.matches)[1];
@@ -91,7 +91,7 @@ function player(l){
   if(activeStory!==paper)activeStory?.pause();activeStory=paper;
   volume();audio.muted=muted;
   const a=audio;
-  a.play().catch(()=>{if(a===audio&&a.paused){status('Retry');cap.textContent='Tap to retry playback.'}})
+  a.play().catch(()=>{if(a===audio&&activeStory===paper&&a.paused){status('Retry');cap.textContent='Tap to retry playback.'}})
  }
  function reset(){audio.pause();audio.currentTime=0;answer=null;opts.hidden=true;play.disabled=false;start()}
  function choose(good){
@@ -107,7 +107,7 @@ function player(l){
  paper.pause=()=>audio?.pause();
  paper.stop=()=>{
   version++;loading=false;audio?.pause();audio?.removeAttribute('src');audio?.load();if(clipURL)URL.revokeObjectURL(clipURL);clipURL=null;audio=null;assets=draw=null;
-  cancelAnimationFrame(raf);canvas.width=canvas.height=1;opts.hidden=true;enable(false);answer=null;bar.value=0;status('Play story');cap.textContent=l.scene
+  cancelAnimationFrame(raf);canvas.width=canvas.height=1;opts.hidden=true;enable(false);answer=null;bar.value=0;status('Play story');cap.textContent=''
  };
  paper.prepare=async()=>{
   if(loading||audio)return;loading=true;const v=++version;
@@ -119,10 +119,10 @@ function player(l){
    canvas.width=canvas.height=640;
    if(pilot)draw=illustrator(canvas,()=>h('canvas'),data);
    else{assets={a:data[0],b:data[1]};draw=illustrator(canvas,()=>h('canvas'),null,...storyboard(l,i,true),assets)}
-   draw(0,true);status('Play story');cap.textContent=l.scene;
+   draw(0,true);status('Play story');cap.textContent='';
    const a=audio=new Audio();a.preload='auto';clipURL=URL.createObjectURL(clip);a.src=clipURL;
    a.onloadedmetadata=()=>bar.max=a.duration;
-   a.onplaying=()=>{if(audio!==a)return;status('Pause');cancelAnimationFrame(raf);frame()};
+   a.onplaying=()=>{if(audio!==a||activeStory!==paper||document.hidden){a.pause();return}status('Pause');cancelAnimationFrame(raf);frame()};
    a.onpause=()=>{if(audio!==a)return;cancelAnimationFrame(raf);status('Resume')};
    a.onended=()=>{if(audio!==a)return;status('Replay');bar.value=bar.max;cap.textContent=pilot?'“Want ideas, or do you just want me to listen?”':l.takeaway};
    volume();enable(true)
@@ -132,8 +132,8 @@ function player(l){
 }
 function card(l,i,total){
  const slide=h('article','slide'),d=h('div','lesson boardLesson'),meta=h('div','meta');
- slide.id=slide.dataset.lesson=l.id;
- meta.append(h('span','',categories[l.category]),h('span','number',(i+1)+' / '+total));
+ slide.id=slide.dataset.lesson=l.id;slide.dataset.topic=l.category;
+ meta.append(h('span','topicName',categories[l.category]),h('span','number',(i+1)+' / '+total));
  const footer=actions(l),link=h('a','citation','Source');
  const [title,url]=SOURCES[l.source];
  link.href=url;link.title=title;link.target='_blank';link.rel='noopener noreferrer';

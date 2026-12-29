@@ -61,3 +61,38 @@ nav button{gap:4px}
 @media(max-width:370px){.actions{gap:8px}.actions .action,.actions .citation{font-size:13px;gap:4px}.actions .symbol,.actions svg{width:16px;height:16px}}
 @media(max-height:740px){.boardLesson h2{font-size:24px;margin:0}.caption{font-size:16px;min-height:88px}.stage{padding:8px 0}}
 @media(prefers-reduced-motion:no-preference){.responses:not([hidden]){animation:appear .24s ease-out}@keyframes appear{from{opacity:0}to{opacity:1}}}
+
+/* Topic ink and paper */
+[data-topic=social]{--inkTone:#235a85;--sheet:#eaf4fb}
+[data-topic=communication]{--inkTone:#08665e;--sheet:#e7f6f1}
+[data-topic=emotion]{--inkTone:#a33751;--sheet:#fcecf0}
+[data-topic=relationships]{--inkTone:#964624;--sheet:#fff0e6}
+[data-topic=bias]{--inkTone:#79550c;--sheet:#fff6da}
+[data-topic=habits]{--inkTone:#42632b;--sheet:#eff6e6}
+#onboard .choice[data-topic]{color:var(--inkTone)}
+#onboard .choice[data-topic][aria-pressed=true] .check{background:var(--inkTone);border-color:var(--inkTone)}
+.slide[data-topic]{padding:0;height:100%;min-height:400px;background:var(--sheet)}
+.slide .boardLesson{height:100%;max-width:none;gap:0}
+.boardLesson .meta{padding:16px 20px 8px;color:var(--inkTone);font-size:14px}
+.boardLesson .number{color:var(--inkTone)}
+.topicName{display:flex;align-items:center;gap:8px}
+.topicName::before{content:"";width:9px;height:9px;background:currentColor;border-radius:50%}
+.boardLesson h2{padding:0 20px;margin:0;font-size:clamp(23px,min(7.2vw,4.4dvh),38px)}
+.boardLesson .paper{flex:1;min-height:0;display:flex;flex-direction:column;border:0;border-radius:0;background:transparent}
+.boardLesson .stage{flex:1;container-type:size;min-height:0;padding:0}
+.boardLesson canvas{width:min(100cqw,100cqh);height:auto;mix-blend-mode:multiply}
+.boardLesson .play:not([data-icon=pause]){background:var(--inkTone)}
+.boardLesson .caption:empty{display:none}
+.boardLesson .caption{order:1;min-height:76px;padding:8px 20px;font-size:clamp(16px,4.5vw,21px)}
+.boardLesson progress{order:2;background:rgba(0,0,0,.08)}
+.boardLesson progress::-webkit-progress-bar{background:transparent}
+.boardLesson progress::-webkit-progress-value{background:var(--inkTone)}
+.boardLesson .actions{background:white;gap:4px;padding:4px 16px}
+.boardLesson .action{width:48px;justify-content:center}
+.boardLesson .action span:not(.symbol){display:none}
+.boardLesson .action .symbol,.boardLesson .action svg{width:24px;height:24px}
+.boardLesson .actions [aria-pressed=true],.boardLesson .actions .citation{color:var(--inkTone)}
+.boardLesson .responses:not([hidden]){background:var(--sheet);justify-content:safe center}
+.boardLesson .responses button{background:white;border:1px solid var(--inkTone);color:var(--inkTone)}
+@media(max-height:600px){.boardLesson .meta{padding:8px 16px 4px}.boardLesson .caption{min-height:56px;font-size:15px}.boardLesson h2{font-size:20px}}
+.boardLesson .stage{background:var(--sheet)}
