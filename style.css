@@ -16,5 +16,48 @@
 .slide:has(.film){align-items:safe center}
 @media(max-height:790px){.lesson:has(.film){gap:8px}.subtitle{font-size:15px;min-height:54px;padding:7px 12px}.lesson:has(.film) .body{font-size:15px}.lesson:has(.film) .screen{max-width:340px;margin:auto}}
 .beat:after{content:'';position:absolute;inset:-25px 0 -3px}
-.boardLesson{gap:8px}.boardLesson h2{font-size:clamp(23px,6.2vw,32px)}.paper{border:1px solid var(--line);border-radius:18px;background:white;overflow:hidden;text-align:center}.stage{position:relative;display:grid;place-items:center}.stage canvas{display:block;width:min(100%,max(195px,38dvh),375px);aspect-ratio:1;cursor:pointer}.paper progress{display:block;width:100%;height:4px;accent-color:var(--accent);border:0;background:#edf0ee}.paper progress::-webkit-progress-bar{background:#edf0ee}.paper progress::-webkit-progress-value{background:var(--accent)}.caption{display:grid;place-items:center;min-height:84px;font-size:17px;font-weight:550;line-height:1.28;padding:8px 14px;text-wrap:balance}.controls{display:flex;gap:8px;align-items:center;padding:0 12px 10px}.controls button,.responses button{min-height:44px;font-weight:650;font-size:14px}.controls .play{flex:1;background:var(--ink);color:white;border-radius:24px}.controls button:disabled{opacity:.55}.responses:not([hidden]){position:absolute;inset:0;background:#fffffff5;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:12px;overflow:auto}.responses button{padding:6px;border-radius:12px;border:1px solid #c9d8ce;background:#f3f8f4;color:#244636}.boardLesson details{font-size:14px}.boardLesson summary{color:var(--accent);cursor:pointer;padding:8px 0;font-weight:600}.boardLesson details>*+*{margin:10px 0}.boardLesson .source{overflow-wrap:anywhere}
-@media(max-height:780px){.boardLesson{gap:5px}.stage canvas{width:min(100%,max(190px,calc(100dvh - 510px)))}.caption{font-size:15px;min-height:70px}.boardLesson h2{font-size:23px}}
+/* One drawing, one caption and one action row. */
+.nav-icon{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+nav button{gap:4px}
+#onboard h1{max-width:14ch;text-wrap:balance}
+#onboard .choices{gap:0;border-block:1px solid var(--line);margin-block:24px}
+#onboard .choice{border:none;background:none;border-radius:0;padding:12px 4px;min-height:56px;font-size:16px;font-weight:500}
+#onboard .choice+.choice{border-top:1px solid var(--line)}
+#onboard .check{display:grid;place-items:center;width:24px;height:24px;border:1px solid var(--line);border-radius:50%;font-size:16px}
+#onboard .choice[aria-pressed=true] .check{background:var(--accent);border-color:var(--accent);color:white}
+.boardLesson{gap:8px;max-width:480px}
+.boardLesson .meta{font-size:13px;font-weight:600;letter-spacing:0}
+.boardLesson .number{font-variant-numeric:tabular-nums;font-weight:400}
+.boardLesson h2{font-size:clamp(26px,6.8vw,34px);line-height:1.1;letter-spacing:-.04em;font-weight:650;margin-bottom:8px;text-wrap:balance}
+.paper{border:1px solid var(--line);border-radius:16px;background:white;overflow:hidden;text-align:center}
+.stage{position:relative;display:grid;place-items:center;isolation:isolate;padding:12px 0}
+.stage canvas{display:block;width:min(100%,clamp(200px,calc(100dvh - 476px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),416px));aspect-ratio:1;cursor:pointer}
+.symbol,.symbol svg{display:block;width:20px;height:20px;flex-shrink:0}
+.stage button{display:grid;place-items:center;padding:0;min-height:44px;min-width:44px}
+.stage .play,.controls button{border-radius:50%;background:rgba(255,255,255,.94)}
+.stage .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;color:white;background:var(--ink);border:2px solid white;transition:background .24s}
+.stage .play .symbol,.stage .play svg{width:28px;height:28px}
+.play[data-icon=play] svg{fill:currentColor}
+.play[data-icon=pause]{inset:8px auto auto 8px;width:44px;height:44px;background:rgba(255,255,255,.94);color:var(--ink);border:none}
+.play[data-icon=pause] svg,.play[data-icon=pause] .symbol{width:20px;height:20px;stroke-width:3}
+.controls{position:absolute;right:8px;top:8px;display:flex;gap:4px}
+.stage[data-started=false] .controls button:first-child,.stage:has(.responses:not([hidden])) :is(.play,.controls){display:none}
+.paper[aria-busy=true] .play{background:var(--muted)}
+.paper progress{display:block;width:100%;height:3px;appearance:none;border:0;background:#edf0ee;color:var(--accent)}
+.paper progress::-webkit-progress-bar{background:#edf0ee}
+.paper progress::-webkit-progress-value{background:var(--accent)}
+.paper progress::-moz-progress-bar{background:var(--accent)}
+.caption{display:grid;place-items:center;min-height:100px;font-size:clamp(16px,4vw,18px);font-weight:500;line-height:1.35;padding:12px 16px;text-wrap:balance}
+.responses:not([hidden]){position:absolute;inset:0;background:white;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:16px;overflow:auto}
+.responses strong{font-size:20px;font-weight:600;letter-spacing:-.02em}
+.responses button{display:block;min-height:48px;padding:8px 12px;border:1px solid #c9d8ce;border-radius:8px;background:#f5f8f6;color:#244636;font-size:16px;font-weight:500}
+.actions{justify-content:flex-start;gap:16px}
+.actions .action,.actions .citation{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0;border:none;background:none;font-size:14px;font-weight:500;border-radius:4px}
+.actions .action[aria-pressed=true]{color:var(--accent);font-weight:600;background:none}
+.action:first-child[aria-pressed=true] svg{fill:currentColor}
+.actions .citation{margin-left:auto;color:var(--muted);text-decoration:none;gap:2px}
+.citation .symbol,.citation svg{width:16px;height:16px}
+@media(hover:hover){.actions :is(button,a):hover{color:var(--accent);text-decoration:underline;text-underline-offset:4px}.responses button:hover{background:var(--wash)}}
+@media(max-width:370px){.actions{gap:8px}.actions .action,.actions .citation{font-size:13px;gap:4px}.actions .symbol,.actions svg{width:16px;height:16px}}
+@media(max-height:740px){.boardLesson h2{font-size:24px;margin:0}.caption{font-size:16px;min-height:88px}.stage{padding:8px 0}}
+@media(prefers-reduced-motion:no-preference){.responses:not([hidden]){animation:appear .24s ease-out}@keyframes appear{from{opacity:0}to{opacity:1}}}
