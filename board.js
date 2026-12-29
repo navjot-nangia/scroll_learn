@@ -20,10 +20,20 @@ async function sheet(key){
 }
 function storyNumber(l){return Object.keys(categories).indexOf(l.category)*10+Number(l.id.slice(-2))-1}
 function storyboard(l,i,good){
- const [pause,tryAt,dur]=timings[i],k=i%10,ids=panels[i];
- const beats=[[0,ids[0],3.1,''],[pause,good?ids[1]:ids[0],2.3,''],[(pause+tryAt)/2,good?ids[2]:ids[1],2,''],[tryAt,ids[3],2.2,'']];
+ const [pause,tryAt,dur,insight]=timings[i],ids=panels[i],span=insight-pause;
+ const beats=[[0,ids[0],3.1,''],[pause,good?ids[1]:ids[0],3.5,''],
+  [pause+span*.35,good?ids[2]:ids[1],3.8,''],[pause+span*.7,ids[3],3.2,''],
+  [insight,ids[0],3.5,''],[(insight+tryAt)/2,ids[2],2.6,''],[tryAt,ids[3],2.2,'']];
+ return [beats,captionsFor([[l.scene,0,pause],[scenes[i],pause,insight],[l.body,insight,tryAt],[l.takeaway,tryAt,dur]])]
+}
+function breakfast(){
+ const [start,,end]=timings[10];
+ const extra=[0,1,3,4,5].map((id,k)=>[start+(end-start)*k/5,id,3.4,'The next morning']);
+ return [shots.concat(extra),subtitles.concat(captionsFor([[scenes[10],start,end]]))]
+}
+function captionsFor(sections){
  const lines=[];
- for(const [text,start,end] of [[l.scene,0,pause],[l.body,pause,tryAt],[l.takeaway,tryAt,dur]]){
+ for(const [text,start,end] of sections){
   const words=text.split(/\s+/);let from=0;
   while(from<words.length){
    let to=Math.min(words.length,from+6);
@@ -32,7 +42,7 @@ function storyboard(l,i,good){
    lines.push([start+(end-start)*from/words.length,words.slice(from,to).join(' ')]);from=to
   }
  }
- return [beats,lines]
+ return lines
 }
 // Only fixed, locally authored paths are used for button artwork.
 const symbols={
@@ -113,11 +123,11 @@ function player(l){
   if(loading||audio)return;loading=true;const v=++version;
   try{
    const [clip,data]=await Promise.all([
-    fetch(pilot?'sketch/story.mp3':'board/'+i+'.mp3').then(r=>{if(!r.ok)throw Error('Missing audio');return r.blob()}),
+    fetch('board/'+i+'.mp3').then(r=>{if(!r.ok)throw Error('Missing audio');return r.blob()}),
     (pilot?imageAsset('sketch/ink.webp'):Promise.all([sheet('a'+group),sheet('b'+group)]))]);
    if(v!==version)return;
    canvas.width=canvas.height=640;
-   if(pilot)draw=illustrator(canvas,()=>h('canvas'),data);
+   if(pilot)draw=illustrator(canvas,()=>h('canvas'),data,...breakfast());
    else{assets={a:data[0],b:data[1]};draw=illustrator(canvas,()=>h('canvas'),null,...storyboard(l,i,true),assets)}
    draw(0,true);status('Play story');cap.textContent='';
    const a=audio=new Audio();a.preload='auto';clipURL=URL.createObjectURL(clip);a.src=clipURL;
