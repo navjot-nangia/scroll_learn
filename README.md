@@ -1,6 +1,6 @@
 # Scroll Learn
 
-A private pilot for practical human-behavior microlearning. The app is static, installable, and has no API, analytics, accounts, or server-side personal data. It includes 60 original lessons (10 per topic), 12 five-lesson recall breaks when all interests are selected, recurring CSS-drawn characters, comics, visual guides, original stories, reveal prompts, and conversation choices.
+A public GitHub Pages pilot for practical human-behavior microlearning. The app includes 60 interactive whiteboard lessons across six topics with local progress and no analytics, accounts, or runtime AI services.
 
 ## Run and test
 
@@ -27,4 +27,12 @@ Browser testing: install Node and Playwright (`npm install --no-save playwright 
 
 ## GitHub Pages and privacy
 
-No production release is authorized. This repository is private; do not make it public without the owner's explicit approval. GitHub Pages may require an eligible plan to publish a private repository; personal Pages sites generally remain publicly accessible even when repository source is private. The Pages preview can be enabled in Settings → Pages → Deploy from a branch → main / (root) only after confirming the owner's visibility preference. The prospective URL is https://navjot-nangia.github.io/scroll_learn/ (not a live link until Pages has deployed). All progress is kept on the device. No family information is included. For family-only web access, discuss authenticated hosting separately; an obscure URL is not access control.
+The public pilot runs at https://navjot-nangia.github.io/scroll_learn/. Progress is stored on the current device. Keep family details out of the content. Discuss authenticated access before any family production rollout.
+
+## Whiteboard stories
+
+Tap Play story to start narration. Pick a response when the story stops. The listening pilot uses separate audio branches. Other decisions change which drawings appear during the explanation. Both routes cover the same evidence and takeaway. Mute keeps captions running. Read lesson opens a text alternative. The service worker installs about 16 MB including audio. Allow installation to finish online before using offline.
+
+The original AI-assisted marker drawings use recurring fictional characters. No third-party artwork was imported. Narration uses a generated Sound voice. Caption timing is approximate. The listening pilot lives under sketch. The remaining tracks use the scene, explanation, and takeaway from content.tsv in that order. Each recording is cut at quiet gaps and encoded in mono MP3 at 24 kHz, 56 kbps.
+
+For edits preserve the category order in app.js and current lesson IDs. Index tracks by ten times the category index plus the zero-based lesson number. The pilot occupies index 10. Board choices are pipe-delimited prompt, suggested reply and alternate reply. Update the decisions array in timeline.js with changes to board/choices.txt. Timings are choice, takeaway and end in seconds. The panels array selects four drawings by sheet letter and zero-based cell in a 4×4 sheet. Each WebP has 320 px cells with matching JSON paths encoded as 512*y+x on a 512 px tracing grid. For more than ten lessons per category migrate to an explicit ID map and update the worker media list. Run node board-test.cjs with @napi-rs/canvas installed to check both routes and the offline asset manifest. Bump the worker cache version for each release.
